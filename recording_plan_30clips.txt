@@ -1,0 +1,195 @@
+================================================================================
+   KẾ HOẠCH QUAY 30 VIDEO / CLASS — TỐI ĐA HOÁ DIVERSITY
+   Mục tiêu: Tránh distribution shift, model robust với mọi điều kiện demo
+================================================================================
+
+NGUYÊN TẮC:
+  - Mỗi clip 2-3 GIÂY (resting 0.3s → cử chỉ ~1.5-2s → resting 0.3s).
+  - 30 clip = 5 ROUND × 6 CLIP, nghỉ 2-3 phút giữa các round.
+  - VARY mọi thứ TRỪ chính cử chỉ class.
+  - Không quay liên tục — nghỉ giữa các round để tránh tay mỏi → cử chỉ mất tự nhiên.
+
+CHIỀU VARIATION (5 CHIỀU):
+  - DISTANCE:  50cm | 70cm | 100cm           (3 mức)
+  - POSITION:  center | left | right          (3 mức trong khung hình)
+  - SPEED:     slow (~1.8s) | normal (~1.2s) | fast (~0.6s)
+  - INTENSITY: strong | normal | soft        (biên độ + dứt khoát)
+  - POSTURE:   straight | lean-forward | lean-back | tilt-left | tilt-right
+
+PHÂN BỔ TỔNG QUAN (30 CLIP):
+  - Distance: 10 close (50cm) + 10 med (70cm) + 10 far (100cm)
+  - Position: 14 center + 8 left + 8 right
+  - Speed:    10 slow + 10 normal + 10 fast
+  - Intensity: 10 strong + 10 normal + 10 soft
+  - Posture:  18 straight + 3 lean-fwd + 3 lean-back + 3 tilt-L + 3 tilt-R
+
+================================================================================
+ROUND 1 — DISTANCE: 50cm (gần camera)                          [Clip 1-6]
+================================================================================
+SETUP CHUNG:
+  - Lùi ghế gần laptop, hoặc kéo laptop về phía bạn ~50cm
+  - Trên webcam preview: thấy từ ngực lên, đầu gần chạm mép trên
+  - Đảm bảo cả 2 tay vung vẫn nằm trong frame
+
+CLIP 1   | center  | NORMAL speed   | NORMAL intensity  | straight
+CLIP 2   | center  | SLOW           | STRONG            | straight
+CLIP 3   | LEFT    | FAST           | NORMAL            | straight
+CLIP 4   | RIGHT   | NORMAL         | SOFT              | tilt-LEFT (~10°)
+CLIP 5   | center  | SLOW           | SOFT              | lean-FORWARD
+CLIP 6   | LEFT    | FAST           | STRONG            | straight
+
+>>> NGHỈ 2-3 phút <<<
+
+================================================================================
+ROUND 2 — DISTANCE: 50cm (vẫn gần)                             [Clip 7-12]
+================================================================================
+CLIP 7   | RIGHT   | NORMAL         | NORMAL            | tilt-RIGHT (~10°)
+CLIP 8   | center  | FAST           | SOFT              | lean-BACK
+CLIP 9   | LEFT    | SLOW           | NORMAL            | straight
+CLIP 10  | center  | NORMAL         | STRONG            | straight
+CLIP 11  | RIGHT   | SLOW           | SOFT              | straight
+CLIP 12  | center  | FAST           | STRONG            | tilt-LEFT
+
+>>> NGHỈ 2-3 phút — UỐNG NƯỚC, THƯ GIÃN <<<
+>>> ĐỒNG THỜI: di chuyển ghế ra xa, đặt distance 70cm <<<
+
+================================================================================
+ROUND 3 — DISTANCE: 70cm (vừa)                                 [Clip 13-18]
+================================================================================
+SETUP CHUNG:
+  - Lùi ghế ra xa hơn, hoặc đẩy laptop ra xa ~70cm
+  - Trên webcam preview: thấy từ thắt lưng lên, có khoảng trống trên đầu
+
+CLIP 13  | center  | NORMAL         | NORMAL            | straight
+CLIP 14  | LEFT    | NORMAL         | STRONG            | straight
+CLIP 15  | RIGHT   | NORMAL         | SOFT              | straight
+CLIP 16  | center  | SLOW           | NORMAL            | lean-FORWARD
+CLIP 17  | center  | FAST           | NORMAL            | tilt-RIGHT
+CLIP 18  | LEFT    | SLOW           | STRONG            | straight
+
+>>> NGHỈ 2-3 phút <<<
+
+================================================================================
+ROUND 4 — DISTANCE: 70cm (vẫn vừa)                             [Clip 19-24]
+================================================================================
+CLIP 19  | RIGHT   | FAST           | STRONG            | straight
+CLIP 20  | center  | SLOW           | SOFT              | straight
+CLIP 21  | LEFT    | NORMAL         | NORMAL            | lean-BACK
+CLIP 22  | center  | FAST           | SOFT              | straight
+CLIP 23  | RIGHT   | SLOW           | NORMAL            | straight
+CLIP 24  | center  | NORMAL         | STRONG            | tilt-LEFT
+
+>>> NGHỈ 2-3 phút <<<
+>>> ĐỒNG THỜI: di chuyển ra xa, đặt distance 100cm <<<
+
+================================================================================
+ROUND 5 — DISTANCE: 100cm (xa)                                 [Clip 25-30]
+================================================================================
+SETUP CHUNG:
+  - Lùi ghế thật xa, hoặc đẩy laptop xa ~100cm (1 mét)
+  - Trên webcam preview: thấy từ đùi lên, có nhiều không gian xung quanh
+  - LƯU Ý: ở distance này hand detection có thể giảm — đó là CHẤP NHẬN ĐƯỢC,
+    model cần học data hand-miss để robust
+
+CLIP 25  | center  | NORMAL         | STRONG            | straight
+CLIP 26  | LEFT    | SLOW           | NORMAL            | straight
+CLIP 27  | RIGHT   | FAST           | STRONG            | straight
+CLIP 28  | center  | NORMAL         | SOFT              | lean-FORWARD
+CLIP 29  | center  | SLOW           | STRONG            | tilt-RIGHT
+CLIP 30  | LEFT    | NORMAL         | NORMAL            | straight
+
+================================================================================
+HƯỚNG DẪN CỤ THỂ TỪNG CHIỀU
+================================================================================
+
+[POSITION]
+  center : ngồi giữa, vai 2 bên cách đều mép trái-phải
+  LEFT   : DI CHUYỂN LAPTOP/CAMERA SANG PHẢI 20-30cm (không xoay người),
+           kết quả trên frame: vai trái cách mép trái khoảng 1/4 chiều rộng frame
+  RIGHT  : DI CHUYỂN LAPTOP/CAMERA SANG TRÁI 20-30cm,
+           kết quả: vai phải cách mép phải khoảng 1/4 chiều rộng frame
+
+  KHÔNG xoay người — chỉ di chuyển vị trí trong frame
+
+[SPEED]
+  slow   : kéo dài cử chỉ ~1.8s, mỗi pha rõ ràng
+  normal : ~1.2s, tốc độ tự nhiên
+  fast   : ~0.6s, ký nhanh như giao tiếp thực tế
+
+[INTENSITY]
+  strong : biên độ tay LỚN, dứt khoát, vung tay rộng
+  normal : biên độ vừa, tự nhiên
+  soft   : biên độ NHỎ, tinh tế, gần như "thì thầm" bằng tay
+           (rất quan trọng! User thực tế hay ký nhẹ khi mệt)
+
+[POSTURE]
+  straight     : ngồi thẳng, đầu/vai/hông thẳng hàng
+  lean-FORWARD : nghiêng người về trước ~10°, gần camera hơn
+  lean-BACK    : tựa lưng vào ghế, người hơi ngả ra sau
+  tilt-LEFT    : nghiêng đầu/vai sang trái ~10°
+  tilt-RIGHT   : nghiêng đầu/vai sang phải ~10°
+
+[DISTANCE — CÁCH ĐO]
+  Đứng/ngồi → đo từ MŨI bạn đến WEBCAM laptop
+  50cm  ≈ 2 gang tay (gang tay người lớn ~22cm)
+  70cm  ≈ chiều dài cánh tay từ vai đến cổ tay
+  100cm ≈ 1 mét, đo bằng thước hoặc bước chân (1 bước ngắn)
+
+  KHÔNG cần chính xác mm — sai số ±10cm OK, miễn là 3 mức RÕ RÀNG khác nhau
+
+================================================================================
+CHECKLIST TRƯỚC MỖI CLIP
+================================================================================
+[ ] Tay ở vị trí RESTING (xuôi xuống bên hông hoặc đặt trên đùi)
+[ ] Mặt bình thường, không cười tươi (cười sẽ làm face landmark khác — noise)
+[ ] Khung hình thấy: từ thắt lưng (hoặc gần) đến ĐỦ trên đầu
+[ ] Vung tay không cắt mép → kiểm tra trước bằng vẫy thử
+[ ] Kiểm tra ánh sáng: không bóng đổ hằn 1 bên mặt
+[ ] Đếm ngược 3-2-1 → nhấn record (hoặc Space trên collect_words.py)
+[ ] Sau khi xong: kiểm tra preview, retake nếu cử chỉ sai
+
+================================================================================
+KHI NÀO RETAKE (BỎ + QUAY LẠI)
+================================================================================
+  - MediaPipe không detect được pose (mất khung xương) → setup ánh sáng
+  - Tay áp sát mặt suốt clip → cách 5-10cm cho hand detect
+  - Cử chỉ sai (lỡ nhớ nhầm) → retake không tiếc
+  - Quá vội (clip <1s) → quay chậm hơn
+  - Quá lâu (clip >3s) → không sao, sẽ tự sample 30 frame
+
+  Trong collect_words.py: nhấn "R" để xoá clip vừa thu và quay lại
+
+================================================================================
+ƯỚC TÍNH THỜI GIAN
+================================================================================
+  - Setup ban đầu: 5 phút
+  - Round 1: 6 clip × 30s = 3 phút quay + 2 phút buffer = 5 phút
+  - Nghỉ:    3 phút
+  - Round 2: 5 phút
+  - Nghỉ + đổi distance: 5 phút
+  - Round 3: 5 phút
+  - Nghỉ:    3 phút
+  - Round 4: 5 phút
+  - Nghỉ + đổi distance: 5 phút
+  - Round 5: 5 phút
+
+  TỔNG MỘT CLASS: ~45 phút
+
+  Cho 5-10 class ưu tiên: chia 3-5 buổi, mỗi buổi 2 class
+
+================================================================================
+SAU KHI QUAY XONG 1 CLASS — VERIFY
+================================================================================
+  python -m src.visualize_skeleton --input dts/WLASL_100/train/<class>/user_030.mp4 --output check.png --num-frames 8
+
+  Mở check.png xem skeleton có đúng không. Nếu OK → tiếp tục class kế.
+
+================================================================================
+SAU KHI QUAY XONG TẤT CẢ
+================================================================================
+  python -m src.extract_landmarks   # Re-extract landmarks (skip file đã có)
+  python -m src.train --model bilstm --epochs 80
+  python -m src.inference --ckpt models/best_bilstm.pth
+
+  Kỳ vọng: confidence ổn định khi thay đổi distance/position trong demo.
+================================================================================

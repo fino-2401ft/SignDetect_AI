@@ -1,0 +1,27 @@
+# Core
+numpy>=1.24,<2.0
+pandas>=2.0
+scikit-learn>=1.3
+matplotlib>=3.7
+seaborn>=0.13
+tqdm>=4.66
+
+# Vision / pose
+opencv-python>=4.8
+mediapipe>=0.10.9,<0.11
+
+# Deep learning (PyTorch with CUDA 11.8 — install separately, see README)
+# torch
+# torchvision
+
+# Notebook
+jupyter>=1.0
+ipykernel>=6.25
+
+# Realtime / UI / TTS (Phase 5)
+streamlit>=1.30
+gtts>=2.5
+pyttsx3>=2.90
+
+# Optional: LLM polish
+google-generativeai>=0.5

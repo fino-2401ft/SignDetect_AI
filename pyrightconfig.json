@@ -1,0 +1,9 @@
+{
+  "venvPath": ".",
+  "venv": "venv",
+  "pythonVersion": "3.10",
+  "include": ["src", "notebooks"],
+  "exclude": ["venv", "dts", "data", "models"],
+  "reportMissingImports": "none",
+  "reportMissingTypeStubs": "none"
+}

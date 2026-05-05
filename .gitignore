@@ -1,0 +1,35 @@
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/
+
+# Data
+dts/
+data/processed/
+models/*.pth
+models/*.h5
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets — KHÔNG commit
+.env
+.env.local
+*.key
+
+# Personal demo outputs (chứa khuôn mặt — không commit)
+skeleton_*.png
+skeleton_*.mp4
+demo_*.png
+demo_*.mp4
+
+# Logs / temporary
+*.log
+output/
+runs/
+
+# OS
+Thumbs.db
+.DS_Store
